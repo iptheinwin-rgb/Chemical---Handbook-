@@ -1,0 +1,1917 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chemical Raw Materials & pH Formulation Handbook</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-light: #f0fdfa;
+      --accent: #2563eb;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --warn: #d97706;
+      --warn-bg: #fffbeb;
+      --ok: #16a34a;
+      --ok-bg: #f0fdf4;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Myanmar", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding-bottom: 48px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #0f766e 100%);
+      color: #fff;
+      padding: 22px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.16);
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    header h1 {
+      font-size: clamp(1.15rem, 3vw, 1.65rem);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    header p {
+      font-size: 0.88rem;
+      color: #ccfbf1;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 18px auto 0;
+      padding: 0 14px;
+    }
+
+    .controls-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .search-input {
+      flex: 1 1 260px;
+      padding: 11px 14px;
+      font-size: 1rem;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+    }
+
+    select, .btn {
+      padding: 10px 13px;
+      font-size: 0.9rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      cursor: pointer;
+      font-weight: 500;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .chip-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .chip.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+
+    .stats-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.09);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .chem-name {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .inci-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .badge {
+      font-size: 0.74rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .badge-cat {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border: 1px solid #99f6e4;
+    }
+
+    .ph-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      margin: 8px 0 10px;
+    }
+
+    .ph-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    .ph-scale {
+      position: relative;
+      height: 10px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ef4444 0%, #f59e0b 25%, #22c55e 45%, #3b82f6 65%, #8b5cf6 100%);
+      overflow: hidden;
+    }
+
+    .ph-safe-marker {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      background: rgba(255, 255, 255, 0.55);
+      border-left: 2px solid #0f172a;
+      border-right: 2px solid #0f172a;
+    }
+
+    .info-list {
+      font-size: 0.85rem;
+      display: grid;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .info-list span.lbl {
+      font-weight: 600;
+      color: #334155;
+    }
+
+    .warn-text {
+      color: var(--danger);
+      background: var(--danger-bg);
+      padding: 6px 8px;
+      border-radius: 7px;
+      font-size: 0.8rem;
+      border-left: 3px solid var(--danger);
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px solid #f1f5f9;
+    }
+
+    .btn-sm {
+      padding: 7px 10px;
+      font-size: 0.8rem;
+      flex: 1;
+      text-align: center;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      z-index: 60;
+      padding: 16px;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+    }
+
+    .modal-card {
+      background: #fff;
+      border-radius: 14px;
+      max-width: 720px;
+      width: 100%;
+      padding: 20px;
+      margin-top: 24px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+
+    .close-btn {
+      background: #f1f5f9;
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .detail-section {
+      margin-bottom: 12px;
+    }
+
+    .detail-section h4 {
+      font-size: 0.88rem;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+    }
+
+    .detail-section p {
+      font-size: 0.9rem;
+      color: #334155;
+    }
+
+    .checker-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-top: 10px;
+    }
+
+    .checker-result {
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 16px;
+      background: #fff;
+      border-radius: var(--radius);
+      border: 1px dashed var(--border);
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <h1>Chemical Raw Materials & pH Handbook</h1>
+      <p>Home Care • Body Care • Hair Care • Industrial Cleaning — Search, pH Range & Compatibility</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="controls-card">
+      <div class="search-row">
+        <input
+          type="text"
+          id="searchInput"
+          class="search-input"
+          placeholder="ကုန်ကြမ်းအမည်၊ INCI သို့မဟုတ် အသုံးပြုပုံ ရိုက်ရှာပါ (ဥပမာ- SLES, LABSA, pH, Esterquat, Carbomer)..."
+        />
+        <select id="categoryFilter">
+          <option value="ALL">ကဏ္ဍအားလုံး (All Categories)</option>
+          <option value="Primary Anionic">Primary Anionic Surfactants</option>
+          <option value="Co-Surfactant">Amphoteric & Non-Ionic</option>
+          <option value="Cationic & Conditioning">Cationic & Conditioning</option>
+          <option value="Rheology & Thickener">Rheology Modifiers & Thickeners</option>
+          <option value="Chelating & Builder">Chelating & Builders</option>
+          <option value="Silicone & Preservative">Silicones & Preservatives</option>
+          <option value="Industrial & Cleaning">Industrial & Household Cleaning</option>
+        </select>
+        <button class="btn btn-primary" id="openCheckerBtn">ဓာတ်မတည့်မှု စစ်ဆေးရန်</button>
+      </div>
+
+      <div class="chip-group" id="phChips">
+        <button class="chip active" data-ph="ALL">pH All (0–14)</button>
+        <button class="chip" data-ph="ACIDIC">Acidic (&lt; 6.5)</button>
+        <button class="chip" data-ph="NEUTRAL">Neutral (6.5–7.5)</button>
+        <button class="chip" data-ph="ALKALINE">Alkaline (&gt; 7.5)</button>
+        <button class="chip" data-ph="WIDE">Wide Stability</button>
+      </div>
+    </section>
+
+    <div class="stats-bar">
+      <div id="resultCount">ပြသနေသော ကုန်ကြမ်းများ: 0</div>
+      <div>ကုန်ကြမ်းတစ်ခုချင်း၏ အသေးစိတ် COA/TDS နှင့် pH စည်းမျဉ်းများကို နှိပ်ကြည့်နိုင်ပါသည်။</div>
+    </div>
+
+    <section class="grid" id="chemGrid"></section>
+  </main>
+
+  <!-- Detail Modal -->
+  <div class="modal-backdrop" id="detailModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h3 id="modalTitle"></h3>
+          <small id="modalSub" style="color: var(--muted);"></small>
+        </div>
+        <button class="close-btn" id="closeDetailBtn">✕</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Compatibility Checker Modal -->
+  <div class="modal-backdrop" id="checkerModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h3>Compatibility & pH Checker (ဓာတ်တည့်/မတည့် စစ်ဆေးစက်)</h3>
+          <small style="color: var(--muted);">ဖော်မြူလာထဲ အတူထည့်မည့် ကုန်ကြမ်း ၂ မျိုးကို ရွေးစစ်ဆေးပါ</small>
+        </div>
+        <button class="close-btn" id="closeCheckerBtn">✕</button>
+      </div>
+      <div class="checker-box">
+        <div style="display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));">
+          <div>
+            <label style="font-size: 0.82rem; font-weight: 600;">ကုန်ကြမ်း (၁)</label>
+            <select id="chemA" style="width: 100%; margin-top: 4px;"></select>
+          </div>
+          <div>
+            <label style="font-size: 0.82rem; font-weight: 600;">ကုန်ကြမ်း (၂)</label>
+            <select id="chemB" style="width: 100%; margin-top: 4px;"></select>
+          </div>
+        </div>
+        <button class="btn btn-primary" style="margin-top: 12px; width: 100%;" id="runCheckBtn">စစ်ဆေးမည်</button>
+        <div id="checkerOutput"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const CHEMICALS = [
+      {
+        id: "sles-70",
+        name: "SLES 70%",
+        inci: "Sodium Laureth Sulfate (2EO)",
+        group: "anionic",
+        category: "Primary Anionic",
+        apps: ["Home Care", "Body Care", "Hair Care"],
+        phMin: 5.5,
+        phMax: 9.0,
+        phNote: "pH 5.5–9.0 တွင် တည်ငြိမ်သည်။ pH 4.0 အောက်တွင် Hydrolysis ဖြစ်နိုင်သည်။",
+        physical: "အဖြူ/အဝါဖျော့ Paste၊ Density ~1.05 g/cm³။",
+        solubility: "ရေနွေး (40–50°C) ဖြင့် ဖြည်းဖြည်းမွှေဖျော်ရန် (တိုက်ရိုက်ရေအေးထည့်လျှင် Gel phase ဖြစ်နိုင်)။",
+        compatible: "Non-ionic, Amphoteric (CAPB) နှင့် တွဲဖက်သုံးနိုင်သည်။",
+        incompatible: "Cationic surfactants (Esterquat, BTAC) နှင့် တိုက်ရိုက်မရောရ (အနည်ထိုင်/အမြှုပ်သေတတ်)။",
+        safety: "အရေပြား/မျက်လုံး ယားယံစေနိုင်၍ လက်အိတ်/မျက်မှန်သုံးပါ။ 15–35°C HDPE ပုံးတွင် သိမ်းပါ။",
+        coa: "Active: 70.0% ± 2.0% | pH (1%): 7.0–9.0 | Sodium Sulfate: ≤ 1.5%"
+      },
+      {
+        id: "labsa-96",
+        name: "LABSA 96%",
+        inci: "Linear Alkylbenzene Sulfonic Acid",
+        group: "anionic",
+        category: "Primary Anionic",
+        apps: ["Home Care", "Industrial Cleaning"],
+        phMin: 6.5,
+        phMax: 11.0,
+        phNote: "Raw pH < 2.0 (Strong Acid)။ Neutralize လုပ်ပြီးနောက် pH 6.5–11.0 တွင် တည်ငြိမ်သည်။",
+        physical: "အညိုရင့်ရောင် ပျစ်သောအရည်၊ အက်စစ်နံ့စူးရှ၊ Density ~1.06 g/cm³။",
+        solubility: "ရေတွင် ပျော်ဝင်ပြီး Neutralization/Dilution တွင် အပူ (Exothermic) ထွက်သည်။",
+        compatible: "NaOH, Soda Ash, TEA တို့ဖြင့် Neutralize လုပ်၍ Dishwashing / Detergent တွင်သုံး။",
+        incompatible: "Cationic surfactants နှင့် မတည့်။ သံပုံးများကို စားတတ်၍ HDPE ပုံးဖြင့်သာ သိမ်းပါ။",
+        safety: "Corrosive acid ဖြစ်၍ အရေပြား/မျက်လုံး အပူလောင်စေနိုင်သည်။ ရေထဲသို့ အက်စစ်ကိုသာ ဖြည်းဖြည်းလောင်းပါ။",
+        coa: "Active: ≥ 96.0% | Free Sulfuric Acid: ≤ 1.5% | Free Oil: ≤ 2.0%"
+      },
+      {
+        id: "aos-liquid",
+        name: "AOS 35% / 92%",
+        inci: "Sodium C14-16 Olefin Sulfonate",
+        group: "anionic",
+        category: "Primary Anionic",
+        apps: ["Home Care", "Body Care", "Hair Care"],
+        phMin: 3.0,
+        phMax: 12.0,
+        phNote: "pH 3.0–12.0 အထိ ကျယ်ပြန့်စွာ တည်ငြိမ်သည်။ SLES ထက် Low pH နှင့် Hard water ပိုခံနိုင်သည်။",
+        physical: "Liquid (အဝါဖျော့အရည်ကြည်) သို့မဟုတ် Powder (အဖြူမှုန့်)။",
+        solubility: "ရေအေးနှင့် ရေနွေး နှစ်မျိုးလုံးတွင် လွယ်ကူစွာ ပျော်ဝင်သည်။",
+        compatible: "Sulfate-free Shampoo, Body Wash, Liquid Detergent များတွင် CAPB/APG နှင့် တွဲသုံးနိုင်သည်။",
+        incompatible: "Cationic surfactants နှင့် တိုက်ရိုက်မရောရ။",
+        safety: "Powder ကိုင်တွယ်လျှင် Mask တပ်ပါ။ အစိုဓာတ်လုံသောနေရာတွင် သိမ်းပါ။",
+        coa: "Active: 35.0% ± 1.5% (Liquid) / ≥ 92.0% (Powder) | pH (1%): 7.5–10.5"
+      },
+      {
+        id: "sci-85",
+        name: "SCI (Sodium Cocoyl Isethionate)",
+        inci: "Sodium Cocoyl Isethionate",
+        group: "anionic",
+        category: "Primary Anionic",
+        apps: ["Body Care", "Hair Care"],
+        phMin: 5.0,
+        phMax: 7.5,
+        phNote: "pH 5.0–7.5 (Skin/Hair friendly mild pH)။ pH 8.0 အထက်နှင့် 4.5 အောက်တွင် Hydrolysis ဖြစ်နိုင်သည်။",
+        physical: "အဖြူရောင် Noodles သို့မဟုတ် Powder၊ အုန်းဆီနံ့သင်းသင်း။",
+        solubility: "ရေအေးတွင် နှေးကွေးပြီး 60–75°C ရေနွေး သို့မဟုတ် CAPB ထဲ အပူပေးဖျော်မှ ကြည်လင်သည်။",
+        compatible: "Syndet Shampoo Bar, Face Cleanser, Sulfate-free wash များတွင် CAPB/Glucoside နှင့် လိုက်ဖက်။",
+        incompatible: "Strong alkaline (pH > 8.5) တွင် ကြာရှည်ထားလျှင် ပြိုကွဲတတ်သည်။",
+        safety: "အလွန်နူးညံ့သော်လည်း အမှုန့်ရှူရှိုက်ခြင်းမှ ရှောင်ရန် Mask တပ်ပါ။",
+        coa: "Active: ≥ 84.0% | pH (10%): 5.0–6.5 | Moisture: ≤ 2.0%"
+      },
+      {
+        id: "capb-30",
+        name: "CAPB 30% / 35%",
+        inci: "Cocamidopropyl Betaine",
+        group: "amphoteric",
+        category: "Co-Surfactant",
+        apps: ["Body Care", "Hair Care", "Home Care"],
+        phMin: 4.0,
+        phMax: 10.0,
+        phNote: "pH 4.0–10.0 တွင် တည်ငြိမ်သည်။ pH အနိမ့်တွင် Cationic အာနိသင်၊ pH အမြင့်တွင် Anionic အာနိသင်ပြသည်။",
+        physical: "အဝါဖျော့ရောင် အရည်ကြည်။",
+        solubility: "ရေတွင် အချိုးအစားမရွေး အပြည့်အဝ ပျော်ဝင်သည်။",
+        compatible: "Anionic, Non-ionic များနှင့် တွဲသုံးနိုင်ပြီး SLES ၏ ယားယံမှုလျှော့ချကာ NaCl နှင့် အပျစ်တက်စေသည်။",
+        incompatible: "Strong oxidizing agents (Bleach) နှင့် မတည့်။",
+        safety: "Free Amidoamine ≤ 0.3%, DMAPA ≤ 10 ppm ရှိသော Grade ကို ရွေးချယ်သုံးစွဲပါ။",
+        coa: "Active: 30.0% ± 1.0% | NaCl: 5.0–6.0% | pH: 5.0–6.5"
+      },
+      {
+        id: "cdea-85",
+        name: "CDEA 85%",
+        inci: "Cocamide DEA",
+        group: "nonionic",
+        category: "Co-Surfactant",
+        apps: ["Home Care", "Body Care", "Hair Care"],
+        phMin: 6.0,
+        phMax: 10.0,
+        phNote: "pH 6.0–10.0 တွင် တည်ငြိမ်သည်။ pH < 4.5 အက်စစ်ပြင်းတွင် ပြိုကွဲတတ်သည်။",
+        physical: "အဝါရောင် ပျစ်သောအရည်၊ 15°C အောက်တွင် ခဲတတ်သည်။",
+        solubility: "ရေတွင် ပျော်ဝင်ပြီး အဆီဓာတ်များကိုလည်း ဖျော်ဝင်စေနိုင်သည်။",
+        compatible: "Dishwashing liquid, Car shampoo, Shampoo များတွင် Foam booster & thickener အဖြစ်သုံး။",
+        incompatible: "Nitrosating agents (ဥပမာ- Bronopol) နှင့် Nitrosamine ဖြစ်နိုင်၍ တွဲမသုံးရ။",
+        safety: "မျက်လုံးထဲဝင်လျှင် ယားယံစေနိုင်သည်။ အေးမြခြောက်သွေ့ရာတွင် သိမ်းပါ။",
+        coa: "Amide: ≥ 85.0% | Free DEA: ≤ 5.0% | pH (1%): 9.0–10.5"
+      },
+      {
+        id: "apg-0810",
+        name: "APG 0810 / 1214",
+        inci: "Decyl Glucoside / Coco Glucoside",
+        group: "nonionic",
+        category: "Co-Surfactant",
+        apps: ["Home Care", "Body Care", "Hair Care", "Industrial Cleaning"],
+        phMin: 3.0,
+        phMax: 13.0,
+        phNote: "pH 3.0–13.0 အထိ အလွန်ကျယ်ပြန့်စွာ တည်ငြိမ်သည်။ Raw pH မှာ 11.5–12.5 ရှိတတ်သည်။",
+        physical: "အဝါဖျော့ရောင် ခပ်နောက်နောက် သို့မဟုတ် အကြည်ရောင် ပျစ်သောအရည်။",
+        solubility: "ရေတွင် အလွယ်တကူ ပျော်ဝင်သည်။",
+        compatible: "High caustic, High salt နှင့် Surfactant အမျိုးအစားအားလုံးနှင့် လိုက်ဖက်သည်။ NaCl ဖြင့် အပျစ်မတက်၍ Xanthan/Crothix တွဲသုံးရ။",
+        incompatible: "အထူးရှောင်ရန်မရှိသော်လည်း pH ချိန်ပြီးမှ Preservative ထည့်ရန် သတိပြုပါ။",
+        safety: "Biodegradable ဖြစ်ပြီး အရေပြားအပေါ် နူးညံ့သည်။ အေးလျှင် 35–40°C အပူပေးမွှေပါ။",
+        coa: "Active: 50.0–55.0% | pH (10%): 11.5–12.5 | Free Fatty Alcohol: ≤ 1.0%"
+      },
+      {
+        id: "esterquat",
+        name: "Esterquat",
+        inci: "Triethanolamine Dialkyl Ester Dimethyl Ammonium Methyl Sulfate",
+        group: "cationic",
+        category: "Cationic & Conditioning",
+        apps: ["Home Care"],
+        phMin: 2.5,
+        phMax: 4.5,
+        phNote: "pH 2.5–4.5 (Acidic) တွင်သာ တည်ငြိမ်သည်။ pH 5.5 အထက်တွင် Hydrolysis ဖြစ်ပြီး ကျဲသွားမည်။",
+        physical: "အဖြူ/အဝါဖျော့ Paste/Flakes၊ IPA အနံ့အနည်းငယ်ရှိ။",
+        solubility: "ရေအေးတွင် မပျော်ဝင်။ 55–65°C ရေနွေးထဲ အရည်ပျော်ပြီးသား Esterquat ကို ဖြည်းဖြည်းလောင်းထည့်ပါ။",
+        compatible: "Fabric softener အဓိကကုန်ကြမ်း။ CaCl₂ (0.05–0.2%) ဖြင့် viscosity ညှိနိုင်သည်။",
+        incompatible: "Anionic surfactants (SLES, LABSA, ဆပ်ပြာ) နှင့် လုံးဝမတည့် (အဖတ်ဖြစ်/ပျက်စီးမည်)။",
+        safety: "IPA ပါဝင်၍ မီးလောင်လွယ် (Flammable)။ မီးပွားနှင့်ဝေးရာ အေးမြသောနေရာတွင် သိမ်းပါ။",
+        coa: "Active: 85.0–90.0% | pH (5%): 2.5–4.0 | Acid Value: ≤ 10.0 mg KOH/g"
+      },
+      {
+        id: "pq-7",
+        name: "Polyquaternium-7",
+        inci: "Polyquaternium-7",
+        group: "cationic",
+        category: "Cationic & Conditioning",
+        apps: ["Body Care", "Hair Care"],
+        phMin: 3.0,
+        phMax: 9.0,
+        phNote: "pH 3.0–9.0 တွင် တည်ငြိမ်သည်။",
+        physical: "အရောင်မဲ့ သို့မဟုတ် အဝါဖျော့ရောင် ပျစ်ချွဲသော အရည်ကြည်။",
+        solubility: "ရေတွင် အလွယ်တကူ ပျော်ဝင်သည်။",
+        compatible: "Shampoo နှင့် Body wash များတွင် Conditioning & foam cream အတွက်သုံး။ ရေထဲ PQ-7 အရင်ဖျော်ပြီးမှ SLES ထည့်ပါ။",
+        incompatible: "အလွန်မြင့်မားသော Salt/Electrolyte များတွင် Phase separation ဖြစ်နိုင်သည်။",
+        safety: "အရေပြား/မျက်လုံးအပေါ် ဘေးကင်းသည်။ အေးမြခြောက်သွေ့ရာတွင် သိမ်းပါ။",
+        coa: "Solid Content: 8.5–10.5% | pH: 6.0–8.0 | Residual Acrylamide: ≤ 1.0 ppm"
+      },
+      {
+        id: "carbomer-940",
+        name: "Carbomer 940 / Ultrez 20",
+        inci: "Carbomer",
+        group: "polymer",
+        category: "Rheology & Thickener",
+        apps: ["Body Care", "Hair Care", "Home Care"],
+        phMin: 5.5,
+        phMax: 8.5,
+        phNote: "ရေထဲဖျော်စဉ် pH 2.5–3.5 ကျဲနေပြီး NaOH/TEA ဖြင့် pH 5.5–8.5 ညှိမှ Clear gel ဖြစ်သည်။ pH > 10 တွင် ကျဲသွားမည်။",
+        physical: "အလွန်နူးညံ့ပေါ့ပါးသော အဖြူရောင် အမှုန့်။",
+        solubility: "ရေထဲ ဖြည်းဖြည်းဖြူးထည့်ပြီး Hydrate ချိန်ပေးရန် (အခဲမဖြစ်စေရန်)။",
+        compatible: "Hand sanitizer gel, Hair gel, Lotion များတွင်သုံး။ Ultrez 20 သည် surfactant အနည်းငယ်ခံနိုင်သည်။",
+        incompatible: "Electrolytes (NaCl, Metal ions) နှင့် Cationic ပစ္စည်းများနှင့် လုံးဝမတည့် (ချက်ချင်းကျဲသွားမည်)။",
+        safety: "အမှုန့်လေထဲလွင့်လွယ်၍ Mask တပ်ပါ။ အစိုဓာတ်လုံသောဘူးတွင် သိမ်းပါ။",
+        coa: "Viscosity (0.5%, pH 7.5): 40,000–60,000 cPs | Loss on Drying: ≤ 2.0%"
+      },
+      {
+        id: "xanthan-gum",
+        name: "Xanthan Gum",
+        inci: "Xanthan Gum",
+        group: "polymer",
+        category: "Rheology & Thickener",
+        apps: ["Home Care", "Body Care", "Hair Care", "Industrial Cleaning"],
+        phMin: 2.0,
+        phMax: 12.0,
+        phNote: "pH 2.0–12.0 အထိ အလွန်ကျယ်ပြန့်စွာ တည်ငြိမ်သည်။ Acidic နှင့် Alkaline နှစ်မျိုးလုံးတွင် သုံးနိုင်သည်။",
+        physical: "အဖြူ/အဝါဖျော့ အမှုန့်နု။",
+        solubility: "ရေအေး/ရေနွေး ပျော်ဝင်သည်။ Glycerin သို့မဟုတ် Glycol ဖြင့် အရင်ရောမွှေပြီးမှ ရေထဲထည့်လျှင် အခဲမဖြစ်။",
+        compatible: "Salt ပါဝင်မှုမြင့်သော ဖော်မြူလာ၊ Sulfate-free shampoo နှင့် APG systems များတွင် အလွန်သင့်တော်။",
+        incompatible: "Strong oxidizing agents (Bleach / Sodium Hypochlorite) နှင့် မတည့်။",
+        safety: "Food/Cosmetic grade ဖြစ်၍ ဘေးကင်းသည်။ ခြောက်သွေ့သောနေရာတွင် သိမ်းပါ။",
+        coa: "Viscosity (1% in 1% KCl): 1,200–1,600 cPs | pH (1%): 6.0–8.0 | Loss on Drying: ≤ 13.0%"
+      },
+      {
+        id: "sodium-citrate",
+        name: "Sodium Citrate",
+        inci: "Trisodium Citrate",
+        group: "chelator",
+        category: "Chelating & Builder",
+        apps: ["Home Care", "Body Care", "Hair Care"],
+        phMin: 5.0,
+        phMax: 11.0,
+        phNote: "pH 5.0–11.0 တွင် တည်ငြိမ်ပြီး pH buffer အဖြစ်လည်း အသုံးဝင်သည်။",
+        physical: "အဖြူရောင် ပုံဆောင်ခဲ အမှုန့်။",
+        solubility: "ရေတွင် အလွန်ပျော်ဝင်လွယ်သည် (72 g/100 mL at 25°C)။",
+        compatible: "EDTA အစားထိုး Biodegradable chelator အဖြစ် Soap cream, Dishwashing, Cosmetics တွင် ရေကြည်လင်စေရန်သုံး။",
+        incompatible: "Strong oxidizing agents နှင့် ရှောင်ကြဉ်ပါ။",
+        safety: "ဘေးကင်းစိတ်ချရသော ကုန်ကြမ်းဖြစ်သည်။ အစိုဓာတ်လုံအောင် သိမ်းပါ။",
+        coa: "Assay: 99.0–100.5% | pH (5%): 7.5–9.0 | Loss on Drying: 10.0–13.0%"
+      },
+      {
+        id: "sodium-sulfate",
+        name: "Sodium Sulfate (Anhydrous)",
+        inci: "Sodium Sulfate",
+        group: "chelator",
+        category: "Chelating & Builder",
+        apps: ["Home Care", "Body Care"],
+        phMin: 5.0,
+        phMax: 11.0,
+        phNote: "Neutral/Wide pH range (5.0–11.0) တွင် အနည်မထိုင်ဘဲ တည်ငြိမ်သည်။",
+        physical: "အဖြူရောင် Crystalline powder / granules။",
+        solubility: "ရေတွင် ပျော်ဝင်သည်။",
+        compatible: "Detergent powder filler, Soap cream / Bath salt additive အဖြစ် SLES/LABSA systems နှင့် တွဲသုံးနိုင်သည်။",
+        incompatible: "Lead/Barium salts များနှင့် အနည်ထိုင်နိုင်သည်။",
+        safety: "အမှုန့်ရှူရှိုက်ခြင်းမှ ရှောင်ရန် Mask တပ်ပါ။ ခြောက်သွေ့ရာတွင် သိမ်းပါ။",
+        coa: "Assay: ≥ 99.0% | pH (5%): 5.5–8.5 | Moisture: ≤ 0.2%"
+      },
+      {
+        id: "dimethicone-emulsion",
+        name: "Dimethicone / Amodimethicone Emulsion",
+        inci: "Dimethicone / Amodimethicone (Emulsion)",
+        group: "silicone",
+        category: "Silicone & Preservative",
+        apps: ["Hair Care", "Body Care"],
+        phMin: 4.0,
+        phMax: 8.0,
+        phNote: "pH 4.0–8.0 တွင် Emulsion တည်ငြိမ်သည်။ pH အလွန်နိမ့်/မြင့်တွင် Oil separation ဖြစ်နိုင်သည်။",
+        physical: "နို့နှစ်ရောင် Emulsion အရည်ပျစ်။",
+        solubility: "ရေတွင် ပျံ့နှံ့ပျော်ဝင်နိုင်သည် (Water-dispersible)။",
+        compatible: "2-in-1 Shampoo နှင့် Conditioner များတွင် ဆံသားချောမွေ့စေရန်သုံး။ 45°C အောက်တွင် နောက်ဆုံးမှထည့်ပါ။",
+        incompatible: "High alcohol သို့မဟုတ် ပြင်းထန်သော Solvent များနှင့် Emulsion ပြိုကွဲနိုင်သည်။",
+        safety: "အေးခဲခြင်း (Freezing) မဖြစ်စေရန် 5–35°C အတွင်း သိမ်းပါ။",
+        coa: "Non-volatile: 50.0–60.0% | pH: 5.0–7.5 | Particle Size: < 0.5 µm"
+      },
+      {
+        id: "phenoxyethanol-ehg",
+        name: "Phenoxyethanol + EHG",
+        inci: "Phenoxyethanol (and) Ethylhexylglycerin",
+        group: "preservative",
+        category: "Silicone & Preservative",
+        apps: ["Body Care", "Hair Care", "Home Care"],
+        phMin: 3.0,
+        phMax: 10.0,
+        phNote: "pH 3.0–10.0 အထိ ကျယ်ပြန့်စွာ တည်ငြိမ်သည်။",
+        physical: "အရောင်မဲ့ သို့မဟုတ် အဝါဖျော့ရောင် အရည်ကြည်။",
+        solubility: "ရေတွင် ~1% အထိ ပျော်ဝင်ပြီး Surfactant / Glycol များတွင် အပြည့်အဝ ပျော်ဝင်သည်။",
+        compatible: "Broad-spectrum preservative (0.5–1.0%) အဖြစ် Body/Hair care တွင်သုံး။",
+        incompatible: "Ethoxylated surfactant (Polysorbate 20/80, PEG-40) အလွန်များလျှင် အာနိသင်လျော့နိုင်သည်။",
+        safety: "အသုံးပြုနှုန်း 1.0% ထက် မကျော်သင့်ပါ။ အလင်းရောင်တိုက်ရိုက်မထိသောနေရာတွင် သိမ်းပါ။",
+        coa: "Phenoxyethanol: 88–92% | EHG: 8–12% | Water: ≤ 0.5%"
+      },
+      {
+        id: "citric-acid",
+        name: "Citric Acid (Anhydrous)",
+        inci: "Citric Acid",
+        group: "chelator",
+        category: "Chelating & Builder",
+        apps: ["Home Care", "Body Care", "Hair Care", "Industrial Cleaning"],
+        phMin: 1.5,
+        phMax: 7.0,
+        phNote: "pH ညှိရန် (Acidifier) နှင့် Descaler အဖြစ် အသုံးပြုသည်။ 1% solution မှာ pH ~2.2 ရှိသည်။",
+        physical: "အဖြူရောင် Crystalline powder၊ ချဉ်သောအရသာ။",
+        solubility: "ရေတွင် အလွန်ပျော်ဝင်လွယ်သည်။",
+        compatible: "Shampoo/Conditioner/Cleaner များ၏ pH ချရန်နှင့် ထုံးဂျိုးချွတ်ရန် သုံးနိုင်သည်။",
+        incompatible: "Bleach (Sodium Hypochlorite) နှင့် မရောရ (Chlorine gas ထွက်နိုင်)။",
+        safety: "မျက်လုံးထဲဝင်လျှင် ယားယံစေနိုင်သည်။ ခြောက်သွေ့ရာတွင် သိမ်းပါ။",
+        coa: "Assay: 99.5–101.0% | Moisture: ≤ 0.5%"
+      },
+      {
+        id: "naoh-caustic",
+        name: "Sodium Hydroxide (Caustic Soda)",
+        inci: "Sodium Hydroxide",
+        group: "industrial",
+        category: "Industrial & Cleaning",
+        apps: ["Home Care", "Industrial Cleaning"],
+        phMin: 9.0,
+        phMax: 14.0,
+        phNote: "Strong alkali (pH > 12 in solution)။ LABSA neutralization, Degreaser နှင့် pH မြှင့်ရန်သုံး။",
+        physical: "အဖြူရောင် Flakes / Pearls / Liquid solution။",
+        solubility: "ရေတွင် ပျော်ဝင်စဉ် အပူပြင်းထန်စွာ ထွက်သည်။",
+        compatible: "LABSA, Degreasers, Drain/Heavy cleaners များတွင် သုံးနိုင်သည်။",
+        incompatible: "Amphoteric/Acidic sensitive products နှင့် မျက်ခြေမပြတ် pH စစ်ပြီးမှသာ ထည့်ရမည်။",
+        safety: "Corrosive ဖြစ်၍ အရေပြား/မျက်လုံး အလွန်ပြင်းထန်စွာ လောင်စေနိုင်သည်။ PPE အပြည့်ဝတ်ပါ။",
+        coa: "NaOH Purity: ≥ 98.0% (Flakes) | Na₂CO₃: ≤ 1.0%"
+      },
+      {
+        id: "hedp-60",
+        name: "HEDP 60%",
+        inci: "Etidronic Acid",
+        group: "industrial",
+        category: "Industrial & Cleaning",
+        apps: ["Home Care", "Industrial Cleaning"],
+        phMin: 2.0,
+        phMax: 12.0,
+        phNote: "pH 2.0–12.0 အထိ တည်ငြိမ်သော Scale inhibitor & Chelating agent။",
+        physical: "အရောင်မဲ့ သို့မဟုတ် အဝါဖျော့ရောင် အရည်ကြည်။",
+        solubility: "ရေတွင် အပြည့်အဝ ပျော်ဝင်သည်။",
+        compatible: "Hard water scale prevention, Industrial cleaners နှင့် Bleach/Peroxide stabilizer အဖြစ်သုံး။",
+        incompatible: "Strong oxidizing acids များနှင့် ကိုင်တွယ်ရာတွင် သတိပြုပါ။",
+        safety: "Acidic/Corrosive ဖြစ်၍ လက်အိတ်နှင့် မျက်မှန်ဝတ်ဆင် ကိုင်တွယ်ပါ။",
+        coa: "Active (HEDP): 58.0–62.0% | pH (1%): ≤ 2.0"
+      }
+    ];
+
+    const grid = document.getElementById("chemGrid");
+    const searchInput = document.getElementById("searchInput");
+    const categoryFilter = document.getElementById("categoryFilter");
+    const phChips = document.querySelectorAll("#phChips .chip");
+    const resultCount = document.getElementById("resultCount");
+
+    let activePhFilter = "ALL";
+
+    function matchesPhFilter(chem) {
+      if (activePhFilter === "ALL") return true;
+      if (activePhFilter === "ACIDIC") return chem.phMin < 6.5;
+      if (activePhFilter === "NEUTRAL") return chem.phMin <= 7.5 && chem.phMax >= 6.5;
+      if (activePhFilter === "ALKALINE") return chem.phMax > 7.5;
+      if (activePhFilter === "WIDE") return (chem.phMax - chem.phMin) >= 6.0;
+      return true;
+    }
+
+    function renderGrid() {
+      const q = searchInput.value.trim().toLowerCase();
+      const cat = categoryFilter.value;
+
+      const filtered = CHEMICALS.filter((c) => {
+        const matchCat = cat === "ALL" || c.category === cat;
+        const matchPh = matchesPhFilter(c);
+        const hay = `${c.name} ${c.inci} ${c.category} ${c.apps.join(" ")} ${c.phNote} ${c.compatible} ${c.incompatible}`.toLowerCase();
+        const matchSearch = !q || hay.includes(q);
+        return matchCat && matchPh && matchSearch;
+      });
+
+      resultCount.textContent = `ပြသနေသော ကုန်ကြမ်းများ: ${filtered.length} / ${CHEMICALS.length}`;
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="empty-state" style="grid-column: 1 / -1;">ရှာဖွေမှုနှင့် ကိုက်ညီသော ကုန်ကြမ်း မတွေ့ပါ။ အခြားစကားလုံး သို့မဟုတ် Filter ဖြင့် ပြန်စမ်းကြည့်ပါ။</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered
+        .map((c) => {
+          const leftPct = Math.max(0, Math.min(100, (c.phMin / 14) * 100));
+          const widthPct = Math.max(4, Math.min(100 - leftPct, ((c.phMax - c.phMin) / 14) * 100));
+
+          return `
+            <article class="card">
+              <div>
+                <div class="card-top">
+                  <div class="chem-name">${c.name}</div>
+                  <span class="badge badge-cat">${c.category}</span>
+                </div>
+                <div class="inci-sub">INCI: ${c.inci} • ${c.apps.join(", ")}</div>
+
+                <div class="ph-box">
+                  <div class="ph-label">
+                    <span>Stable pH: ${c.phMin} – ${c.phMax}</span>
+                    <span>Scale 0–14</span>
+                  </div>
+                  <div class="ph-scale">
+                    <div class="ph-safe-marker" style="left:${leftPct}%; width:${widthPct}%;"></div>
+                  </div>
+                </div>
+
+                <div class="info-list">
+                  <div><span class="lbl">ပျော်ဝင်မှု:</span> ${c.solubility}</div>
+                  <div><span class="lbl">တွဲဖက်မှု:</span> ${c.compatible}</div>
+                  <div class="warn-text"><strong>သတိပြုရန်:</strong> ${c.incompatible}</div>
+                </div>
+              </div>
+
+              <div class="card-actions">
+                <button class="btn btn-sm btn-primary" onclick="openDetail('${c.id}')">အပြည့်အစုံ ကြည့်ရန်</button>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    function openDetail(id) {
+      const c = CHEMICALS.find((item) => item.id === id);
+      if (!c) return;
+      document.getElementById("modalTitle").textContent = c.name;
+      document.getElementById("modalSub").textContent = `${c.inci} | ${c.apps.join(" • ")}`;
+      document.getElementById("modalBody").innerHTML = `
+        <div class="detail-section">
+          <h4>pH Stability Range (${c.phMin} – ${c.phMax})</h4>
+          <p>${c.phNote}</p>
+        </div>
+        <div class="detail-section">
+          <h4>Physical Properties</h4>
+          <p>${c.physical}</p>
+        </div>
+        <div class="detail-section">
+          <h4>Solubility & Processing</h4>
+          <p>${c.solubility}</p>
+        </div>
+        <div class="detail-section">
+          <h4>Compatibility & Incompatibility</h4>
+          <p><strong>တွဲဖက်နိုင်:</strong> ${c.compatible}</p>
+          <p style="color: var(--danger); margin-top: 4px;"><strong>မတည့်/ရှောင်ရန်:</strong> ${c.incompatible}</p>
+        </div>
+        <div class="detail-section">
+          <h4>Safety, Handling & Storage</h4>
+          <p>${c.safety}</p>
+        </div>
+        <div class="detail-section">
+          <h4>COA / TDS Parameters</h4>
+          <p>${c.coa}</p>
+        </div>
+      `;
+      document.getElementById("detailModal").classList.add("open");
+    }
+
+    document.getElementById("closeDetailBtn").addEventListener("click", () => {
+      document.getElementById("detailModal").classList.remove("open");
+    });
+
+    const chemA = document.getElementById("chemA");
+    const chemB = document.getElementById("chemB");
+    CHEMICALS.forEach((c, idx) => {
+      chemA.add(new Option(`${c.name} (pH ${c.phMin}–${c.phMax})`, c.id, idx === 0, idx === 0));
+      chemB.add(new Option(`${c.name} (pH ${c.phMin}–${c.phMax})`, c.id, idx === 7, idx === 7));
+    });
+
+    document.getElementById("openCheckerBtn").addEventListener("click", () => {
+      document.getElementById("checkerModal").classList.add("open");
+      runCompatibilityCheck();
+    });
+
+    document.getElementById("closeCheckerBtn").addEventListener("click", () => {
+      document.getElementById("checkerModal").classList.remove("open");
+    });
+
+    function runCompatibilityCheck() {
+      const a = CHEMICALS.find((x) => x.id === chemA.value);
+      const b = CHEMICALS.find((x) => x.id === chemB.value);
+      const out = document.getElementById("checkerOutput");
+
+      const overlapMin = Math.max(a.phMin, b.phMin);
+      const overlapMax = Math.min(a.phMax, b.phMax);
+      const hasPhOverlap = overlapMin <= overlapMax;
+
+      const conflictAnionicCationic =
+        (a.group === "anionic" && b.group === "cationic") ||
+        (a.group === "cationic" && b.group === "anionic");
+
+      const conflictCarbomerSalt =
+        (a.id === "carbomer-940" && (b.id === "sodium-sulfate" || b.group === "anionic")) ||
+        (b.id === "carbomer-940" && (a.id === "sodium-sulfate" || a.group === "anionic"));
+
+      if (conflictAnionicCationic || conflictCarbomerSalt || !hasPhOverlap) {
+        out.innerHTML = `
+          <div class="checker-result" style="background: var(--danger-bg); color: var(--danger); border: 1px solid #fecaca;">
+            <strong>⚠️ သတိပြုရမည့် ဓာတ်မတည့်မှု / pH ကွာဟချက် တွေ့ရှိပါသည်:</strong>
+            <ul style="margin-top: 6px; padding-left: 18px;">
+              ${conflictAnionicCationic ? "<li>Anionic နှင့် Cationic ကုန်ကြမ်းများ တိုက်ရိုက်ရောစပ်ပါက အနည်ထိုင်ခြင်း သို့မဟုတ် အာနိသင်ပျက်ပြယ်ခြင်း ဖြစ်နိုင်သည်။</li>" : ""}
+              ${conflictCarbomerSalt ? "<li>Carbomer gel တွင် ဆား/Electrolyte ပါဝင်ပါက အပျစ်ကျသွားနိုင်သည်။</li>" : ""}
+              ${!hasPhOverlap ? `<li>pH Stability range မတူညီပါ (${a.name}: ${a.phMin}–${a.phMax} vs ${b.name}: ${b.phMin}–${b.phMax})။</li>` : ""}
+            </ul>
+          </div>
+        `;
+      } else {
+        out.innerHTML = `
+          <div class="checker-result" style="background: var(--ok-bg); color: var(--ok); border: 1px solid #bbf7d0;">
+            <strong>✅ ယေဘုယျအားဖြင့် တွဲဖက်အသုံးပြုနိုင်ပါသည်။</strong>
+            <p style="margin-top: 4px; color: #14532d;">
+              တူညီသော Stable pH ဝန်းကျင်: <strong>pH ${overlapMin.toFixed(1)} – ${overlapMax.toFixed(1)}</strong>။ လက်တွေ့စမ်းသပ်ချိန်တွင် ထည့်သွင်းသည့်အစီအစဉ် (Addition order) နှင့် pH ကို စစ်ဆေးပါ။
+            </p>
+          </div>
+        `;
+      }
+    }
+
+    document.getElementById("runCheckBtn").addEventListener("click", runCompatibilityCheck);
+    searchInput.addEventListener("input", renderGrid);
+    categoryFilter.addEventListener("change", renderGrid);
+
+    phChips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        phChips.forEach((c) => c.classList.remove("active"));
+        chip.classList.add("active");
+        activePhFilter = chip.dataset.ph;
+        renderGrid();
+      });
+    });
+
+    renderGrid();
+  </script>
+</body>
+</html>
+Chemical Handbook Of Chemicals index.html<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chemical Raw Materials & pH Formulation Handbook</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-light: #f0fdfa;
+      --accent: #2563eb;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --warn: #d97706;
+      --warn-bg: #fffbeb;
+      --ok: #16a34a;
+      --ok-bg: #f0fdf4;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Myanmar", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding-bottom: 48px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #0f766e 100%);
+      color: #fff;
+      padding: 22px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.16);
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    header h1 {
+      font-size: clamp(1.15rem, 3vw, 1.65rem);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    header p {
+      font-size: 0.88rem;
+      color: #ccfbf1;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 18px auto 0;
+      padding: 0 14px;
+    }
+
+    .controls-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .search-input {
+      flex: 1 1 260px;
+      padding: 11px 14px;
+      font-size: 1rem;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+    }
+
+    select, .btn {
+      padding: 10px 13px;
+      font-size: 0.9rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      cursor: pointer;
+      font-weight: 500;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .chip-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .chip.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+
+    .stats-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.09);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .chem-name {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .inci-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .badge {
+      font-size: 0.74rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .badge-cat {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border: 1px solid #99f6e4;
+    }
+
+    .ph-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      margin: 8px 0 10px;
+    }
+
+    .ph-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    .ph-scale {
+      position: relative;
+      height: 10px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ef4444 0%, #f59e0b 25%, #22c55e 45%, #3b82f6 65%, #8b5cf6 100%);
+      overflow: hidden;
+    }
+
+    .ph-safe-marker {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      background: rgba(255, 255, 255, 0.55);
+      border-left: 2px solid #0f172a;
+      border-right: 2px solid #0f172a;
+    }
+
+    .info-list {
+      font-size: 0.85rem;
+      display: grid;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .info-list span.lbl {
+      font-weight: 600;
+      color: #334155;
+    }
+
+    .warn-text {
+      color: var(--danger);
+      background: var(--danger-bg);
+      padding: 6px 8px;
+      border-radius: 7px;
+      font-size: 0.8rem;
+      border-left: 3px solid var(--danger);
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px solid #f1f5f9;
+    }
+
+    .btn-sm {
+      padding: 7px 10px;
+      font-size: 0.8rem;
+      flex: 1;
+      text-align: center;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      z-index: 60;
+      padding: 16px;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+    }
+
+    .modal-card {
+      background: #fff;
+      border-radius: 14px;
+      max-width: 720px;
+      width: 100%;
+      padding: 20px;
+      margin-top: 24px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+
+    .close-btn {
+      background: #f1f5f9;
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .detail-section {
+      margin-bottom: 12px;
+    }
+
+    .detail-section h4 {
+      font-size: 0.88rem;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+    }
+
+    .detail-section p {
+      font-size: 0.9rem;
+      color: #334155;
+    }
+
+    .checker-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-top: 10px;
+    }
+
+    .checker-result {
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 16px;
+      background: #fff;
+      border-radius: var(--radius);
+      border: 1px dashed var(--border);
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <h1>Chemical Raw Materials & pH Handbook</h1>
+      <p>Home Care • Body Care • Hair Care • Industrial Cleaning — Search, pH Range & Compatibility</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="controls-card">
+      <div class="search-row">
+        <input
+          type="text"
+          id="searchInput"
+          class="search-input"
+          placeholder="ကုန်ကြမ်းအမည်၊ INCI သို့မဟုတ် အသုံးပြုပုံ ရိုက်ရှာပါ (ဥပမာ- SLES, LABSA, pH, Esterquat, Carbomer)..."
+        />
+        <select id="categoryFilter">
+          <option value="ALL">ကဏ္ဍအားလုံး (All Categories)</option>
+          <option value="Primary Anionic">Primary Anionic Surfactants</option>
+          <option value="Co-Surfactant">Amphoteric & Non-Ionic</option>
+          <option value="Cationic & Conditioning">Cationic & Conditioning</option>
+          <option value="Rheology & Thickener">Rheology Modifiers & Thickeners</option>
+          <option value="Chelating & Builder">Chelating & Builders</option>
+          <option value="Silicone & Preservative">Silicones & Preservatives</option>
+          <option value="Industrial & Cleaning">Industrial & Household Cleaning</option>
+        </select>
+        <button class="btn btn-primary" id="openCheckerBtn">ဓာတ်မတည့်မှု စစ်ဆေးရန်</button>
+      </div>
+
+      <div class="chip-group" id="phChips">
+        <button class="chip active" data-ph="ALL">pH All (0–14)</button>
+        <button class="chip" data-ph="ACIDIC">Acidic (&lt; 6.5)</button>
+        <button class="chip" data-ph="NEUTRAL">Neutral (6.5–7.5)</button>
+        <button class="chip" data-ph="ALKALINE">Alkaline (&gt; 7.5)</button>
+        <button class="chip" data-ph="WIDE">Wide Stability</button>
+      </div>
+    </section>
+
+    <div class="stats-bar">
+      <div id="resultCount">ပြသနေသော ကုန်ကြမ်းများ: 0</div>
+      <div>ကုန်ကြမ်းတစ်ခုချင်း၏ အသေးစိတ် COA/TDS နှင့် pH စည်းမျဉ်းများကို နှိပ်ကြည့်နိုင်ပါသည်။</div>
+    </div>
+
+    <section class="grid" id="chemGrid"></section>
+  </main>
+
+  <!-- Detail Modal -->
+  <div class="modal-backdrop" id="detailModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h3 id="modalTitle"></h3>
+          <small id="modalSub" style="color: var(--muted);"></small>
+        </div>
+        <button class="close-btn" id="closeDetailBtn">✕</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Compatibility Checker Modal -->
+  <div class="modal-backdrop" id="checkerModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h3>Compatibility & pH Checker (ဓာတ်တည့်/မတည့် စစ်ဆေးစက်)</h3>
+          <small style="color: var(--muted);">ဖော်မြူလာထဲ အတူထည့်မည့် ကုန်ကြမ်း ၂ မျိုးကို ရွေးစစ်ဆေးပါ</small>
+        </div>
+        <button class="close-btn" id="closeCheckerBtn">✕</button>
+      </div>
+      <div class="checker-box">
+        <div style="display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));">
+          <div>
+            <label style="font-size: 0.82rem; font-weight: 600;">ကုန်ကြမ်း (၁)</label>
+            <select id="chemA" style="width: 100%; margin-top: 4px;"></select>
+          </div>
+          <div>
+            <label style="font-size: 0.82rem; font-weight: 600;">ကုန်ကြမ်း (၂)</label>
+            <select id="chemB" style="width: 100%; margin-top: 4px;"></select>
+          </div>
+        </div>
+        <button class="btn btn-primary" style="margin-top: 12px; width: 100%;" id="runCheckBtn">စစ်ဆေးမည်</button>
+        <div id="checkerOutput"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const CHEMICALS = [
+      {
+        id: "sles-70",
+        name: "SLES 70%",
+        inci: "Sodium Laureth Sulfate (2EO)",
+        group: "anionic",
+        category: "Primary Anionic",
+        apps: ["Home Care", "Body Care", "Hair Care"],
+        phMin: 5.5,
+        phMax: 9.0,
+        phNote: "pH 5.5–9.0 တွင် တည်ငြိမ်သည်။ pH 4.0 အောက်တွင် Hydrolysis ဖြစ်နိုင်သည်။",
+        physical: "အဖြူ/အဝါဖျော့ Paste၊ Density ~1.05 g/cm³။",
+        solubility: "ရေနွေး (40–50°C) ဖြင့် ဖြည်းဖြည်းမွှေဖျော်ရန် (တိုက်ရိုက်ရေအေးထည့်လျှင် Gel phase ဖြစ်နိုင်)။",
+        compatible: "Non-ionic, Amphoteric (CAPB) နှင့် တွဲဖက်သုံးနိုင်သည်။",
+        incompatible: "Cationic surfactants (Esterquat, BTAC) နှင့် တိုက်ရိုက်မရောရ (အနည်ထိုင်/အမြှုပ်သေတတ်)။",
+        safety: "အရေပြား/မျက်လုံး ယားယံစေနိုင်၍ လက်အိတ်/မျက်မှန်သုံးပါ။ 15–35°C HDPE ပုံးတွင် သိမ်းပါ။",
+        coa: "Active: 70.0% ± 2.0% | pH (1%): 7.0–9.0 | Sodium Sulfate: ≤ 1.5%"
+      },
+      {
+        id: "labsa-96",
+        name: "LABSA 96%",
+        inci: "Linear Alkylbenzene Sulfonic Acid",
+        group: "anionic",
+        category: "Primary Anionic",
+        apps: ["Home Care", "Industrial Cleaning"],
+        phMin: 6.5,
+        phMax: 11.0,
+        phNote: "Raw pH < 2.0 (Strong Acid)။ Neutralize လုပ်ပြီးနောက် pH 6.5–11.0 တွင် တည်ငြိမ်သည်။",
+        physical: "အညိုရင့်ရောင် ပျစ်သောအရည်၊ အက်စစ်နံ့စူးရှ၊ Density ~1.06 g/cm³။",
+        solubility: "ရေတွင် ပျော်ဝင်ပြီး Neutralization/Dilution တွင် အပူ (Exothermic) ထွက်သည်။",
+        compatible: "NaOH, Soda Ash, TEA တို့ဖြင့် Neutralize လုပ်၍ Dishwashing / Detergent တွင်သုံး။",
+        incompatible: "Cationic surfactants နှင့် မတည့်။ သံပုံးများကို စားတတ်၍ HDPE ပုံးဖြင့်သာ သိမ်းပါ။",
+        safety: "Corrosive acid ဖြစ်၍ အရေပြား/မျက်လုံး အပူလောင်စေနိုင်သည်။ ရေထဲသို့ အက်စစ်ကိုသာ ဖြည်းဖြည်းလောင်းပါ။",
+        coa: "Active: ≥ 96.0% | Free Sulfuric Acid: ≤ 1.5% | Free Oil: ≤ 2.0%"
+      },
+      {
+        id: "aos-liquid",
+        name: "AOS 35% / 92%",
+        inci: "Sodium C14-16 Olefin Sulfonate",
+        group: "anionic",
+        category: "Primary Anionic",
+        apps: ["Home Care", "Body Care", "Hair Care"],
+        phMin: 3.0,
+        phMax: 12.0,
+        phNote: "pH 3.0–12.0 အထိ ကျယ်ပြန့်စွာ တည်ငြိမ်သည်။ SLES ထက် Low pH နှင့် Hard water ပိုခံနိုင်သည်။",
+        physical: "Liquid (အဝါဖျော့အရည်ကြည်) သို့မဟုတ် Powder (အဖြူမှုန့်)။",
+        solubility: "ရေအေးနှင့် ရေနွေး နှစ်မျိုးလုံးတွင် လွယ်ကူစွာ ပျော်ဝင်သည်။",
+        compatible: "Sulfate-free Shampoo, Body Wash, Liquid Detergent များတွင် CAPB/APG နှင့် တွဲသုံးနိုင်သည်။",
+        incompatible: "Cationic surfactants နှင့် တိုက်ရိုက်မရောရ။",
+        safety: "Powder ကိုင်တွယ်လျှင် Mask တပ်ပါ။ အစိုဓာတ်လုံသောနေရာတွင် သိမ်းပါ။",
+        coa: "Active: 35.0% ± 1.5% (Liquid) / ≥ 92.0% (Powder) | pH (1%): 7.5–10.5"
+      },
+      {
+        id: "sci-85",
+        name: "SCI (Sodium Cocoyl Isethionate)",
+        inci: "Sodium Cocoyl Isethionate",
+        group: "anionic",
+        category: "Primary Anionic",
+        apps: ["Body Care", "Hair Care"],
+        phMin: 5.0,
+        phMax: 7.5,
+        phNote: "pH 5.0–7.5 (Skin/Hair friendly mild pH)။ pH 8.0 အထက်နှင့် 4.5 အောက်တွင် Hydrolysis ဖြစ်နိုင်သည်။",
+        physical: "အဖြူရောင် Noodles သို့မဟုတ် Powder၊ အုန်းဆီနံ့သင်းသင်း။",
+        solubility: "ရေအေးတွင် နှေးကွေးပြီး 60–75°C ရေနွေး သို့မဟုတ် CAPB ထဲ အပူပေးဖျော်မှ ကြည်လင်သည်။",
+        compatible: "Syndet Shampoo Bar, Face Cleanser, Sulfate-free wash များတွင် CAPB/Glucoside နှင့် လိုက်ဖက်။",
+        incompatible: "Strong alkaline (pH > 8.5) တွင် ကြာရှည်ထားလျှင် ပြိုကွဲတတ်သည်။",
+        safety: "အလွန်နူးညံ့သော်လည်း အမှုန့်ရှူရှိုက်ခြင်းမှ ရှောင်ရန် Mask တပ်ပါ။",
+        coa: "Active: ≥ 84.0% | pH (10%): 5.0–6.5 | Moisture: ≤ 2.0%"
+      },
+      {
+        id: "capb-30",
+        name: "CAPB 30% / 35%",
+        inci: "Cocamidopropyl Betaine",
+        group: "amphoteric",
+        category: "Co-Surfactant",
+        apps: ["Body Care", "Hair Care", "Home Care"],
+        phMin: 4.0,
+        phMax: 10.0,
+        phNote: "pH 4.0–10.0 တွင် တည်ငြိမ်သည်။ pH အနိမ့်တွင် Cationic အာနိသင်၊ pH အမြင့်တွင် Anionic အာနိသင်ပြသည်။",
+        physical: "အဝါဖျော့ရောင် အရည်ကြည်။",
+        solubility: "ရေတွင် အချိုးအစားမရွေး အပြည့်အဝ ပျော်ဝင်သည်။",
+        compatible: "Anionic, Non-ionic များနှင့် တွဲသုံးနိုင်ပြီး SLES ၏ ယားယံမှုလျှော့ချကာ NaCl နှင့် အပျစ်တက်စေသည်။",
+        incompatible: "Strong oxidizing agents (Bleach) နှင့် မတည့်။",
+        safety: "Free Amidoamine ≤ 0.3%, DMAPA ≤ 10 ppm ရှိသော Grade ကို ရွေးချယ်သုံးစွဲပါ။",
+        coa: "Active: 30.0% ± 1.0% | NaCl: 5.0–6.0% | pH: 5.0–6.5"
+      },
+      {
+        id: "cdea-85",
+        name: "CDEA 85%",
+        inci: "Cocamide DEA",
+        group: "nonionic",
+        category: "Co-Surfactant",
+        apps: ["Home Care", "Body Care", "Hair Care"],
+        phMin: 6.0,
+        phMax: 10.0,
+        phNote: "pH 6.0–10.0 တွင် တည်ငြိမ်သည်။ pH < 4.5 အက်စစ်ပြင်းတွင် ပြိုကွဲတတ်သည်။",
+        physical: "အဝါရောင် ပျစ်သောအရည်၊ 15°C အောက်တွင် ခဲတတ်သည်။",
+        solubility: "ရေတွင် ပျော်ဝင်ပြီး အဆီဓာတ်များကိုလည်း ဖျော်ဝင်စေနိုင်သည်။",
+        compatible: "Dishwashing liquid, Car shampoo, Shampoo များတွင် Foam booster & thickener အဖြစ်သုံး။",
+        incompatible: "Nitrosating agents (ဥပမာ- Bronopol) နှင့် Nitrosamine ဖြစ်နိုင်၍ တွဲမသုံးရ။",
+        safety: "မျက်လုံးထဲဝင်လျှင် ယားယံစေနိုင်သည်။ အေးမြခြောက်သွေ့ရာတွင် သိမ်းပါ။",
+        coa: "Amide: ≥ 85.0% | Free DEA: ≤ 5.0% | pH (1%): 9.0–10.5"
+      },
+      {
+        id: "apg-0810",
+        name: "APG 0810 / 1214",
+        inci: "Decyl Glucoside / Coco Glucoside",
+        group: "nonionic",
+        category: "Co-Surfactant",
+        apps: ["Home Care", "Body Care", "Hair Care", "Industrial Cleaning"],
+        phMin: 3.0,
+        phMax: 13.0,
+        phNote: "pH 3.0–13.0 အထိ အလွန်ကျယ်ပြန့်စွာ တည်ငြိမ်သည်။ Raw pH မှာ 11.5–12.5 ရှိတတ်သည်။",
+        physical: "အဝါဖျော့ရောင် ခပ်နောက်နောက် သို့မဟုတ် အကြည်ရောင် ပျစ်သောအရည်။",
+        solubility: "ရေတွင် အလွယ်တကူ ပျော်ဝင်သည်။",
+        compatible: "High caustic, High salt နှင့် Surfactant အမျိုးအစားအားလုံးနှင့် လိုက်ဖက်သည်။ NaCl ဖြင့် အပျစ်မတက်၍ Xanthan/Crothix တွဲသုံးရ။",
+        incompatible: "အထူးရှောင်ရန်မရှိသော်လည်း pH ချိန်ပြီးမှ Preservative ထည့်ရန် သတိပြုပါ။",
+        safety: "Biodegradable ဖြစ်ပြီး အရေပြားအပေါ် နူးညံ့သည်။ အေးလျှင် 35–40°C အပူပေးမွှေပါ။",
+        coa: "Active: 50.0–55.0% | pH (10%): 11.5–12.5 | Free Fatty Alcohol: ≤ 1.0%"
+      },
+      {
+        id: "esterquat",
+        name: "Esterquat",
+        inci: "Triethanolamine Dialkyl Ester Dimethyl Ammonium Methyl Sulfate",
+        group: "cationic",
+        category: "Cationic & Conditioning",
+        apps: ["Home Care"],
+        phMin: 2.5,
+        phMax: 4.5,
+        phNote: "pH 2.5–4.5 (Acidic) တွင်သာ တည်ငြိမ်သည်။ pH 5.5 အထက်တွင် Hydrolysis ဖြစ်ပြီး ကျဲသွားမည်။",
+        physical: "အဖြူ/အဝါဖျော့ Paste/Flakes၊ IPA အနံ့အနည်းငယ်ရှိ။",
+        solubility: "ရေအေးတွင် မပျော်ဝင်။ 55–65°C ရေနွေးထဲ အရည်ပျော်ပြီးသား Esterquat ကို ဖြည်းဖြည်းလောင်းထည့်ပါ။",
+        compatible: "Fabric softener အဓိကကုန်ကြမ်း။ CaCl₂ (0.05–0.2%) ဖြင့် viscosity ညှိနိုင်သည်။",
+        incompatible: "Anionic surfactants (SLES, LABSA, ဆပ်ပြာ) နှင့် လုံးဝမတည့် (အဖတ်ဖြစ်/ပျက်စီးမည်)။",
+        safety: "IPA ပါဝင်၍ မီးလောင်လွယ် (Flammable)။ မီးပွားနှင့်ဝေးရာ အေးမြသောနေရာတွင် သိမ်းပါ။",
+        coa: "Active: 85.0–90.0% | pH (5%): 2.5–4.0 | Acid Value: ≤ 10.0 mg KOH/g"
+      },
+      {
+        id: "pq-7",
+        name: "Polyquaternium-7",
+        inci: "Polyquaternium-7",
+        group: "cationic",
+        category: "Cationic & Conditioning",
+        apps: ["Body Care", "Hair Care"],
+        phMin: 3.0,
+        phMax: 9.0,
+        phNote: "pH 3.0–9.0 တွင် တည်ငြိမ်သည်။",
+        physical: "အရောင်မဲ့ သို့မဟုတ် အဝါဖျော့ရောင် ပျစ်ချွဲသော အရည်ကြည်။",
+        solubility: "ရေတွင် အလွယ်တကူ ပျော်ဝင်သည်။",
+        compatible: "Shampoo နှင့် Body wash များတွင် Conditioning & foam cream အတွက်သုံး။ ရေထဲ PQ-7 အရင်ဖျော်ပြီးမှ SLES ထည့်ပါ။",
+        incompatible: "အလွန်မြင့်မားသော Salt/Electrolyte များတွင် Phase separation ဖြစ်နိုင်သည်။",
+        safety: "အရေပြား/မျက်လုံးအပေါ် ဘေးကင်းသည်။ အေးမြခြောက်သွေ့ရာတွင် သိမ်းပါ။",
+        coa: "Solid Content: 8.5–10.5% | pH: 6.0–8.0 | Residual Acrylamide: ≤ 1.0 ppm"
+      },
+      {
+        id: "carbomer-940",
+        name: "Carbomer 940 / Ultrez 20",
+        inci: "Carbomer",
+        group: "polymer",
+        category: "Rheology & Thickener",
+        apps: ["Body Care", "Hair Care", "Home Care"],
+        phMin: 5.5,
+        phMax: 8.5,
+        phNote: "ရေထဲဖျော်စဉ် pH 2.5–3.5 ကျဲနေပြီး NaOH/TEA ဖြင့် pH 5.5–8.5 ညှိမှ Clear gel ဖြစ်သည်။ pH > 10 တွင် ကျဲသွားမည်။",
+        physical: "အလွန်နူးညံ့ပေါ့ပါးသော အဖြူရောင် အမှုန့်။",
+        solubility: "ရေထဲ ဖြည်းဖြည်းဖြူးထည့်ပြီး Hydrate ချိန်ပေးရန် (အခဲမဖြစ်စေရန်)။",
+        compatible: "Hand sanitizer gel, Hair gel, Lotion များတွင်သုံး။ Ultrez 20 သည် surfactant အနည်းငယ်ခံနိုင်သည်။",
+        incompatible: "Electrolytes (NaCl, Metal ions) နှင့် Cationic ပစ္စည်းများနှင့် လုံးဝမတည့် (ချက်ချင်းကျဲသွားမည်)။",
+        safety: "အမှုန့်လေထဲလွင့်လွယ်၍ Mask တပ်ပါ။ အစိုဓာတ်လုံသောဘူးတွင် သိမ်းပါ။",
+        coa: "Viscosity (0.5%, pH 7.5): 40,000–60,000 cPs | Loss on Drying: ≤ 2.0%"
+      },
+      {
+        id: "xanthan-gum",
+        name: "Xanthan Gum",
+        inci: "Xanthan Gum",
+        group: "polymer",
+        category: "Rheology & Thickener",
+        apps: ["Home Care", "Body Care", "Hair Care", "Industrial Cleaning"],
+        phMin: 2.0,
+        phMax: 12.0,
+        phNote: "pH 2.0–12.0 အထိ အလွန်ကျယ်ပြန့်စွာ တည်ငြိမ်သည်။ Acidic နှင့် Alkaline နှစ်မျိုးလုံးတွင် သုံးနိုင်သည်။",
+        physical: "အဖြူ/အဝါဖျော့ အမှုန့်နု။",
+        solubility: "ရေအေး/ရေနွေး ပျော်ဝင်သည်။ Glycerin သို့မဟုတ် Glycol ဖြင့် အရင်ရောမွှေပြီးမှ ရေထဲထည့်လျှင် အခဲမဖြစ်။",
+        compatible: "Salt ပါဝင်မှုမြင့်သော ဖော်မြူလာ၊ Sulfate-free shampoo နှင့် APG systems များတွင် အလွန်သင့်တော်။",
+        incompatible: "Strong oxidizing agents (Bleach / Sodium Hypochlorite) နှင့် မတည့်။",
+        safety: "Food/Cosmetic grade ဖြစ်၍ ဘေးကင်းသည်။ ခြောက်သွေ့သောနေရာတွင် သိမ်းပါ။",
+        coa: "Viscosity (1% in 1% KCl): 1,200–1,600 cPs | pH (1%): 6.0–8.0 | Loss on Drying: ≤ 13.0%"
+      },
+      {
+        id: "sodium-citrate",
+        name: "Sodium Citrate",
+        inci: "Trisodium Citrate",
+        group: "chelator",
+        category: "Chelating & Builder",
+        apps: ["Home Care", "Body Care", "Hair Care"],
+        phMin: 5.0,
+        phMax: 11.0,
+        phNote: "pH 5.0–11.0 တွင် တည်ငြိမ်ပြီး pH buffer အဖြစ်လည်း အသုံးဝင်သည်။",
+        physical: "အဖြူရောင် ပုံဆောင်ခဲ အမှုန့်။",
+        solubility: "ရေတွင် အလွန်ပျော်ဝင်လွယ်သည် (72 g/100 mL at 25°C)။",
+        compatible: "EDTA အစားထိုး Biodegradable chelator အဖြစ် Soap cream, Dishwashing, Cosmetics တွင် ရေကြည်လင်စေရန်သုံး။",
+        incompatible: "Strong oxidizing agents နှင့် ရှောင်ကြဉ်ပါ။",
+        safety: "ဘေးကင်းစိတ်ချရသော ကုန်ကြမ်းဖြစ်သည်။ အစိုဓာတ်လုံအောင် သိမ်းပါ။",
+        coa: "Assay: 99.0–100.5% | pH (5%): 7.5–9.0 | Loss on Drying: 10.0–13.0%"
+      },
+      {
+        id: "sodium-sulfate",
+        name: "Sodium Sulfate (Anhydrous)",
+        inci: "Sodium Sulfate",
+        group: "chelator",
+        category: "Chelating & Builder",
+        apps: ["Home Care", "Body Care"],
+        phMin: 5.0,
+        phMax: 11.0,
+        phNote: "Neutral/Wide pH range (5.0–11.0) တွင် အနည်မထိုင်ဘဲ တည်ငြိမ်သည်။",
+        physical: "အဖြူရောင် Crystalline powder / granules။",
+        solubility: "ရေတွင် ပျော်ဝင်သည်။",
+        compatible: "Detergent powder filler, Soap cream / Bath salt additive အဖြစ် SLES/LABSA systems နှင့် တွဲသုံးနိုင်သည်။",
+        incompatible: "Lead/Barium salts များနှင့် အနည်ထိုင်နိုင်သည်။",
+        safety: "အမှုန့်ရှူရှိုက်ခြင်းမှ ရှောင်ရန် Mask တပ်ပါ။ ခြောက်သွေ့ရာတွင် သိမ်းပါ။",
+        coa: "Assay: ≥ 99.0% | pH (5%): 5.5–8.5 | Moisture: ≤ 0.2%"
+      },
+      {
+        id: "dimethicone-emulsion",
+        name: "Dimethicone / Amodimethicone Emulsion",
+        inci: "Dimethicone / Amodimethicone (Emulsion)",
+        group: "silicone",
+        category: "Silicone & Preservative",
+        apps: ["Hair Care", "Body Care"],
+        phMin: 4.0,
+        phMax: 8.0,
+        phNote: "pH 4.0–8.0 တွင် Emulsion တည်ငြိမ်သည်။ pH အလွန်နိမ့်/မြင့်တွင် Oil separation ဖြစ်နိုင်သည်။",
+        physical: "နို့နှစ်ရောင် Emulsion အရည်ပျစ်။",
+        solubility: "ရေတွင် ပျံ့နှံ့ပျော်ဝင်နိုင်သည် (Water-dispersible)။",
+        compatible: "2-in-1 Shampoo နှင့် Conditioner များတွင် ဆံသားချောမွေ့စေရန်သုံး။ 45°C အောက်တွင် နောက်ဆုံးမှထည့်ပါ။",
+        incompatible: "High alcohol သို့မဟုတ် ပြင်းထန်သော Solvent များနှင့် Emulsion ပြိုကွဲနိုင်သည်။",
+        safety: "အေးခဲခြင်း (Freezing) မဖြစ်စေရန် 5–35°C အတွင်း သိမ်းပါ။",
+        coa: "Non-volatile: 50.0–60.0% | pH: 5.0–7.5 | Particle Size: < 0.5 µm"
+      },
+      {
+        id: "phenoxyethanol-ehg",
+        name: "Phenoxyethanol + EHG",
+        inci: "Phenoxyethanol (and) Ethylhexylglycerin",
+        group: "preservative",
+        category: "Silicone & Preservative",
+        apps: ["Body Care", "Hair Care", "Home Care"],
+        phMin: 3.0,
+        phMax: 10.0,
+        phNote: "pH 3.0–10.0 အထိ ကျယ်ပြန့်စွာ တည်ငြိမ်သည်။",
+        physical: "အရောင်မဲ့ သို့မဟုတ် အဝါဖျော့ရောင် အရည်ကြည်။",
+        solubility: "ရေတွင် ~1% အထိ ပျော်ဝင်ပြီး Surfactant / Glycol များတွင် အပြည့်အဝ ပျော်ဝင်သည်။",
+        compatible: "Broad-spectrum preservative (0.5–1.0%) အဖြစ် Body/Hair care တွင်သုံး။",
+        incompatible: "Ethoxylated surfactant (Polysorbate 20/80, PEG-40) အလွန်များလျှင် အာနိသင်လျော့နိုင်သည်။",
+        safety: "အသုံးပြုနှုန်း 1.0% ထက် မကျော်သင့်ပါ။ အလင်းရောင်တိုက်ရိုက်မထိသောနေရာတွင် သိမ်းပါ။",
+        coa: "Phenoxyethanol: 88–92% | EHG: 8–12% | Water: ≤ 0.5%"
+      },
+      {
+        id: "citric-acid",
+        name: "Citric Acid (Anhydrous)",
+        inci: "Citric Acid",
+        group: "chelator",
+        category: "Chelating & Builder",
+        apps: ["Home Care", "Body Care", "Hair Care", "Industrial Cleaning"],
+        phMin: 1.5,
+        phMax: 7.0,
+        phNote: "pH ညှိရန် (Acidifier) နှင့် Descaler အဖြစ် အသုံးပြုသည်။ 1% solution မှာ pH ~2.2 ရှိသည်။",
+        physical: "အဖြူရောင် Crystalline powder၊ ချဉ်သောအရသာ။",
+        solubility: "ရေတွင် အလွန်ပျော်ဝင်လွယ်သည်။",
+        compatible: "Shampoo/Conditioner/Cleaner များ၏ pH ချရန်နှင့် ထုံးဂျိုးချွတ်ရန် သုံးနိုင်သည်။",
+        incompatible: "Bleach (Sodium Hypochlorite) နှင့် မရောရ (Chlorine gas ထွက်နိုင်)။",
+        safety: "မျက်လုံးထဲဝင်လျှင် ယားယံစေနိုင်သည်။ ခြောက်သွေ့ရာတွင် သိမ်းပါ။",
+        coa: "Assay: 99.5–101.0% | Moisture: ≤ 0.5%"
+      },
+      {
+        id: "naoh-caustic",
+        name: "Sodium Hydroxide (Caustic Soda)",
+        inci: "Sodium Hydroxide",
+        group: "industrial",
+        category: "Industrial & Cleaning",
+        apps: ["Home Care", "Industrial Cleaning"],
+        phMin: 9.0,
+        phMax: 14.0,
+        phNote: "Strong alkali (pH > 12 in solution)။ LABSA neutralization, Degreaser နှင့် pH မြှင့်ရန်သုံး။",
+        physical: "အဖြူရောင် Flakes / Pearls / Liquid solution။",
+        solubility: "ရေတွင် ပျော်ဝင်စဉ် အပူပြင်းထန်စွာ ထွက်သည်။",
+        compatible: "LABSA, Degreasers, Drain/Heavy cleaners များတွင် သုံးနိုင်သည်။",
+        incompatible: "Amphoteric/Acidic sensitive products နှင့် မျက်ခြေမပြတ် pH စစ်ပြီးမှသာ ထည့်ရမည်။",
+        safety: "Corrosive ဖြစ်၍ အရေပြား/မျက်လုံး အလွန်ပြင်းထန်စွာ လောင်စေနိုင်သည်။ PPE အပြည့်ဝတ်ပါ။",
+        coa: "NaOH Purity: ≥ 98.0% (Flakes) | Na₂CO₃: ≤ 1.0%"
+      },
+      {
+        id: "hedp-60",
+        name: "HEDP 60%",
+        inci: "Etidronic Acid",
+        group: "industrial",
+        category: "Industrial & Cleaning",
+        apps: ["Home Care", "Industrial Cleaning"],
+        phMin: 2.0,
+        phMax: 12.0,
+        phNote: "pH 2.0–12.0 အထိ တည်ငြိမ်သော Scale inhibitor & Chelating agent။",
+        physical: "အရောင်မဲ့ သို့မဟုတ် အဝါဖျော့ရောင် အရည်ကြည်။",
+        solubility: "ရေတွင် အပြည့်အဝ ပျော်ဝင်သည်။",
+        compatible: "Hard water scale prevention, Industrial cleaners နှင့် Bleach/Peroxide stabilizer အဖြစ်သုံး။",
+        incompatible: "Strong oxidizing acids များနှင့် ကိုင်တွယ်ရာတွင် သတိပြုပါ။",
+        safety: "Acidic/Corrosive ဖြစ်၍ လက်အိတ်နှင့် မျက်မှန်ဝတ်ဆင် ကိုင်တွယ်ပါ။",
+        coa: "Active (HEDP): 58.0–62.0% | pH (1%): ≤ 2.0"
+      }
+    ];
+
+    const grid = document.getElementById("chemGrid");
+    const searchInput = document.getElementById("searchInput");
+    const categoryFilter = document.getElementById("categoryFilter");
+    const phChips = document.querySelectorAll("#phChips .chip");
+    const resultCount = document.getElementById("resultCount");
+
+    let activePhFilter = "ALL";
+
+    function matchesPhFilter(chem) {
+      if (activePhFilter === "ALL") return true;
+      if (activePhFilter === "ACIDIC") return chem.phMin < 6.5;
+      if (activePhFilter === "NEUTRAL") return chem.phMin <= 7.5 && chem.phMax >= 6.5;
+      if (activePhFilter === "ALKALINE") return chem.phMax > 7.5;
+      if (activePhFilter === "WIDE") return (chem.phMax - chem.phMin) >= 6.0;
+      return true;
+    }
+
+    function renderGrid() {
+      const q = searchInput.value.trim().toLowerCase();
+      const cat = categoryFilter.value;
+
+      const filtered = CHEMICALS.filter((c) => {
+        const matchCat = cat === "ALL" || c.category === cat;
+        const matchPh = matchesPhFilter(c);
+        const hay = `${c.name} ${c.inci} ${c.category} ${c.apps.join(" ")} ${c.phNote} ${c.compatible} ${c.incompatible}`.toLowerCase();
+        const matchSearch = !q || hay.includes(q);
+        return matchCat && matchPh && matchSearch;
+      });
+
+      resultCount.textContent = `ပြသနေသော ကုန်ကြမ်းများ: ${filtered.length} / ${CHEMICALS.length}`;
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="empty-state" style="grid-column: 1 / -1;">ရှာဖွေမှုနှင့် ကိုက်ညီသော ကုန်ကြမ်း မတွေ့ပါ။ အခြားစကားလုံး သို့မဟုတ် Filter ဖြင့် ပြန်စမ်းကြည့်ပါ။</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered
+        .map((c) => {
+          const leftPct = Math.max(0, Math.min(100, (c.phMin / 14) * 100));
+          const widthPct = Math.max(4, Math.min(100 - leftPct, ((c.phMax - c.phMin) / 14) * 100));
+
+          return `
+            <article class="card">
+              <div>
+                <div class="card-top">
+                  <div class="chem-name">${c.name}</div>
+                  <span class="badge badge-cat">${c.category}</span>
+                </div>
+                <div class="inci-sub">INCI: ${c.inci} • ${c.apps.join(", ")}</div>
+
+                <div class="ph-box">
+                  <div class="ph-label">
+                    <span>Stable pH: ${c.phMin} – ${c.phMax}</span>
+                    <span>Scale 0–14</span>
+                  </div>
+                  <div class="ph-scale">
+                    <div class="ph-safe-marker" style="left:${leftPct}%; width:${widthPct}%;"></div>
+                  </div>
+                </div>
+
+                <div class="info-list">
+                  <div><span class="lbl">ပျော်ဝင်မှု:</span> ${c.solubility}</div>
+                  <div><span class="lbl">တွဲဖက်မှု:</span> ${c.compatible}</div>
+                  <div class="warn-text"><strong>သတိပြုရန်:</strong> ${c.incompatible}</div>
+                </div>
+              </div>
+
+              <div class="card-actions">
+                <button class="btn btn-sm btn-primary" onclick="openDetail('${c.id}')">အပြည့်အစုံ ကြည့်ရန်</button>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    function openDetail(id) {
+      const c = CHEMICALS.find((item) => item.id === id);
+      if (!c) return;
+      document.getElementById("modalTitle").textContent = c.name;
+      document.getElementById("modalSub").textContent = `${c.inci} | ${c.apps.join(" • ")}`;
+      document.getElementById("modalBody").innerHTML = `
+        <div class="detail-section">
+          <h4>pH Stability Range (${c.phMin} – ${c.phMax})</h4>
+          <p>${c.phNote}</p>
+        </div>
+        <div class="detail-section">
+          <h4>Physical Properties</h4>
+          <p>${c.physical}</p>
+        </div>
+        <div class="detail-section">
+          <h4>Solubility & Processing</h4>
+          <p>${c.solubility}</p>
+        </div>
+        <div class="detail-section">
+          <h4>Compatibility & Incompatibility</h4>
+          <p><strong>တွဲဖက်နိုင်:</strong> ${c.compatible}</p>
+          <p style="color: var(--danger); margin-top: 4px;"><strong>မတည့်/ရှောင်ရန်:</strong> ${c.incompatible}</p>
+        </div>
+        <div class="detail-section">
+          <h4>Safety, Handling & Storage</h4>
+          <p>${c.safety}</p>
+        </div>
+        <div class="detail-section">
+          <h4>COA / TDS Parameters</h4>
+          <p>${c.coa}</p>
+        </div>
+      `;
+      document.getElementById("detailModal").classList.add("open");
+    }
+
+    document.getElementById("closeDetailBtn").addEventListener("click", () => {
+      document.getElementById("detailModal").classList.remove("open");
+    });
+
+    const chemA = document.getElementById("chemA");
+    const chemB = document.getElementById("chemB");
+    CHEMICALS.forEach((c, idx) => {
+      chemA.add(new Option(`${c.name} (pH ${c.phMin}–${c.phMax})`, c.id, idx === 0, idx === 0));
+      chemB.add(new Option(`${c.name} (pH ${c.phMin}–${c.phMax})`, c.id, idx === 7, idx === 7));
+    });
+
+    document.getElementById("openCheckerBtn").addEventListener("click", () => {
+      document.getElementById("checkerModal").classList.add("open");
+      runCompatibilityCheck();
+    });
+
+    document.getElementById("closeCheckerBtn").addEventListener("click", () => {
+      document.getElementById("checkerModal").classList.remove("open");
+    });
+
+    function runCompatibilityCheck() {
+      const a = CHEMICALS.find((x) => x.id === chemA.value);
+      const b = CHEMICALS.find((x) => x.id === chemB.value);
+      const out = document.getElementById("checkerOutput");
+
+      const overlapMin = Math.max(a.phMin, b.phMin);
+      const overlapMax = Math.min(a.phMax, b.phMax);
+      const hasPhOverlap = overlapMin <= overlapMax;
+
+      const conflictAnionicCationic =
+        (a.group === "anionic" && b.group === "cationic") ||
+        (a.group === "cationic" && b.group === "anionic");
+
+      const conflictCarbomerSalt =
+        (a.id === "carbomer-940" && (b.id === "sodium-sulfate" || b.group === "anionic")) ||
+        (b.id === "carbomer-940" && (a.id === "sodium-sulfate" || a.group === "anionic"));
+
+      if (conflictAnionicCationic || conflictCarbomerSalt || !hasPhOverlap) {
+        out.innerHTML = `
+          <div class="checker-result" style="background: var(--danger-bg); color: var(--danger); border: 1px solid #fecaca;">
+            <strong>⚠️ သတိပြုရမည့် ဓာတ်မတည့်မှု / pH ကွာဟချက် တွေ့ရှိပါသည်:</strong>
+            <ul style="margin-top: 6px; padding-left: 18px;">
+              ${conflictAnionicCationic ? "<li>Anionic နှင့် Cationic ကုန်ကြမ်းများ တိုက်ရိုက်ရောစပ်ပါက အနည်ထိုင်ခြင်း သို့မဟုတ် အာနိသင်ပျက်ပြယ်ခြင်း ဖြစ်နိုင်သည်။</li>" : ""}
+              ${conflictCarbomerSalt ? "<li>Carbomer gel တွင် ဆား/Electrolyte ပါဝင်ပါက အပျစ်ကျသွားနိုင်သည်။</li>" : ""}
+              ${!hasPhOverlap ? `<li>pH Stability range မတူညီပါ (${a.name}: ${a.phMin}–${a.phMax} vs ${b.name}: ${b.phMin}–${b.phMax})။</li>` : ""}
+            </ul>
+          </div>
+        `;
+      } else {
+        out.innerHTML = `
+          <div class="checker-result" style="background: var(--ok-bg); color: var(--ok); border: 1px solid #bbf7d0;">
+            <strong>✅ ယေဘုယျအားဖြင့် တွဲဖက်အသုံးပြုနိုင်ပါသည်။</strong>
+            <p style="margin-top: 4px; color: #14532d;">
+              တူညီသော Stable pH ဝန်းကျင်: <strong>pH ${overlapMin.toFixed(1)} – ${overlapMax.toFixed(1)}</strong>။ လက်တွေ့စမ်းသပ်ချိန်တွင် ထည့်သွင်းသည့်အစီအစဉ် (Addition order) နှင့် pH ကို စစ်ဆေးပါ။
+            </p>
+          </div>
+        `;
+      }
+    }
+
+    document.getElementById("runCheckBtn").addEventListener("click", runCompatibilityCheck);
+    searchInput.addEventListener("input", renderGrid);
+    categoryFilter.addEventListener("change", renderGrid);
+
+    phChips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        phChips.forEach((c) => c.classList.remove("active"));
+        chip.classList.add("active");
+        activePhFilter = chip.dataset.ph;
+        renderGrid();
+      });
+    });
+
+    renderGrid();
+  </script>
+</body>
+</html>
+Chemical Handbook Of Chemicals index.html
